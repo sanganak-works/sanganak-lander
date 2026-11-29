@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Home from "./page";
 
@@ -24,6 +24,36 @@ describe("Home", () => {
       "src",
       expect.stringContaining("logo-crop.png"),
     );
+  });
+
+  it("names Saras as the live product right after the hero", () => {
+    render(<Home />);
+
+    const product = screen.getByRole("region", { name: "Saras" });
+    expect(
+      within(product).getByText(/AI GMAT coach that students chat with on WhatsApp/),
+    ).toBeInTheDocument();
+    expect(within(product).getByText("LIVE SINCE OCTOBER 2026")).toBeInTheDocument();
+    expect(within(product).getByRole("link", { name: "sarasgmat.com →" })).toHaveAttribute(
+      "href",
+      "https://sarasgmat.com",
+    );
+
+    const hero = screen.getByRole("region", {
+      name: "Frontier technology, for the rest of the world.",
+    });
+    expect(
+      hero.compareDocumentPosition(product) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("says who is behind Sanganak", () => {
+    render(<Home />);
+
+    const team = screen.getByRole("region", { name: "03 / WHO'S BEHIND IT" });
+    expect(
+      within(team).getByText(/Samyak Sahu, founder and director/),
+    ).toHaveTextContent(/technical program manager at Atlassian/);
   });
 
   it("links the world headline word to the manifesto", () => {

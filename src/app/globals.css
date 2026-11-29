@@ -172,10 +172,27 @@ a:focus-visible {
   color: var(--color-muted);
   font-size: 12px;
   line-height: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
 }
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+.site-footer a {
+  color: var(--color-foreground);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-teal);
 }
 
 .home-hero {
@@ -308,6 +325,98 @@ a:focus-visible {
   color: var(--color-orange);
 }
 
+/* Below the hero: the live product and the people behind it, on the same
+   64/36 grid so the page reads as one printed sheet. */
+.home-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 64%) minmax(0, 36%);
+  border-top: 1px solid var(--color-border);
+}
+
+.section-label {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 18px;
+}
+
+.home-product {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-right: 1px solid var(--color-border);
+  padding: 54px 48px;
+}
+
+.home-product h2 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.home-product p:not(.section-label),
+.home-team p {
+  width: min(580px, 100%);
+  margin: 0;
+  color: var(--color-copy);
+  font-size: 18px;
+  line-height: 29px;
+}
+
+.product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  border-top: 1px dashed var(--color-rule);
+  padding-top: 20px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.text-link {
+  position: relative;
+  color: var(--color-orange);
+}
+
+.text-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: var(--color-teal);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 160ms ease;
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.home-team {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 54px 36px;
+  background: var(--color-surface);
+}
+
+.home-team p {
+  font-size: 16px;
+  line-height: 25px;
+}
+
 @media (max-width: 1023px) {
   .home-hero {
     grid-template-columns: 1fr;
@@ -321,6 +430,19 @@ a:focus-visible {
 
   .hero-visual {
     min-height: 700px;
+  }
+
+  .home-sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .home-product {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .home-team {
+    padding-inline: 48px;
   }
 }
 
@@ -396,6 +518,25 @@ a:focus-visible {
 
   .computer-card {
     aspect-ratio: 1;
+  }
+
+  .home-product,
+  .home-team {
+    gap: 20px;
+    padding: 42px 24px;
+  }
+
+  .home-product h2 {
+    font-size: 48px;
+  }
+
+  .home-product p:not(.section-label) {
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .site-footer {
+    flex-direction: column;
   }
 }
 
