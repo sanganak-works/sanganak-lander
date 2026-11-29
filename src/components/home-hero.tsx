@@ -24,10 +24,6 @@ export function HomeHero() {
             We build outcome-oriented AI agents for those outside the tech bubble
           </p>
         </div>
-
-        <div className="hero-signal">
-          <span>01 / BUILD + WRITE + ADVISE</span>
-        </div>
       </div>
 
       <div className="hero-visual">
