@@ -25,14 +25,16 @@ export function HomeHero() {
           </p>
         </div>
 
-        <div className="hero-product">
-          <p>We build products for education. Saras is the first.</p>
-          <a
-            className="hero-product-link"
-            href="https://sarasgmat.com"
-            target="_blank"
-            rel="noopener"
-          >
+        <a
+          className="hero-product-link"
+          href="https://sarasgmat.com"
+          target="_blank"
+          rel="noopener"
+        >
+          <span className="hero-product-mark">
+            <Image src="/brand/saras-logo.svg" alt="" width={48} height={48} />
+          </span>
+          <span className="hero-product-text">
             <span className="hero-product-label">
               Saras, an AI GMAT coach on WhatsApp
             </span>
@@ -40,8 +42,8 @@ export function HomeHero() {
             <span className="hero-product-arrow" aria-hidden="true">
               ↗
             </span>
-          </a>
-        </div>
+          </span>
+        </a>
       </div>
 
       <div className="hero-visual">

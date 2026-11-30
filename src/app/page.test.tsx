@@ -40,8 +40,8 @@ describe("Home", () => {
     render(<Home />);
 
     expect(
-      screen.getByText("We build products for education. Saras is the first."),
-    ).toBeInTheDocument();
+      screen.queryByText(/We build products for education/),
+    ).not.toBeInTheDocument();
 
     const link = screen.getByRole("link", {
       name: "Saras, an AI GMAT coach on WhatsApp",
