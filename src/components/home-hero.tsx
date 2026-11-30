@@ -24,6 +24,24 @@ export function HomeHero() {
             We build outcome-oriented AI agents for those outside the tech bubble
           </p>
         </div>
+
+        <div className="hero-product">
+          <p>We build products for education. Saras is the first.</p>
+          <a
+            className="hero-product-link"
+            href="https://sarasgmat.com"
+            target="_blank"
+            rel="noopener"
+          >
+            <span className="hero-product-label">
+              Saras, an AI GMAT coach on WhatsApp
+            </span>
+            {/* No whitespace before the arrow, so it never wraps alone. */}
+            <span className="hero-product-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </div>
       </div>
 
       <div className="hero-visual">
