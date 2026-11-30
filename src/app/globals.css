@@ -236,6 +236,13 @@ a:focus-visible {
   .hero-copy h1 {
     white-space: nowrap;
   }
+
+  /* Two-column layout: the product block follows the subline, and the
+     leftover height stays empty at the bottom of the column. */
+  .hero-copy {
+    justify-content: flex-start;
+    gap: 40px;
+  }
 }
 
 @media (min-width: 1400px) {
