@@ -36,6 +36,21 @@ describe("Home", () => {
     );
   });
 
+  it("points to Saras as the first product", () => {
+    render(<Home />);
+
+    expect(
+      screen.getByText("We build products for education. Saras is the first."),
+    ).toBeInTheDocument();
+
+    const link = screen.getByRole("link", {
+      name: "Saras, an AI GMAT coach on WhatsApp",
+    });
+    expect(link).toHaveAttribute("href", "https://sarasgmat.com");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener");
+  });
+
   it("provides a skip-link target", () => {
     render(<Home />);
 
