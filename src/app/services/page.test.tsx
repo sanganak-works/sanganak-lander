@@ -81,4 +81,19 @@ describe("Services route", () => {
       "https://www.loom.com/embed/0123abcdef4567",
     );
   });
+
+  it("links to the counselling-practices page from a list built for more verticals", () => {
+    render(<ServicesPage />);
+
+    const main = screen.getByRole("main");
+    const verticals = within(main).getByRole("navigation", { name: "BY PRACTICE" });
+    const links = within(verticals).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", "/services/counsellors");
+    expect(links[0]).toHaveTextContent("Counselling practices");
+    // The general offers stay first.
+    const audit = within(main).getByRole("heading", { level: 2, name: "AI Workflow Audit" });
+    expect(precedes(audit, verticals)).toBe(true);
+  });
 });
+

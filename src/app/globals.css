@@ -548,3 +548,18 @@ a:focus-visible {
   .glitch-wordmark .wordmark-layer { animation: none !important; mask-image: none !important; -webkit-mask-image: none !important; }
   .glitch-wordmark .wordmark-teal, .glitch-wordmark .wordmark-coral { visibility: hidden; }
 }
+
+/* Printable pages (such as the counsellors one-pager) mark their <main> with
+   data-print-sheet; print only the sheet, on its own paper colour. */
+@media print {
+  html:has([data-print-sheet]),
+  html:has([data-print-sheet]) body {
+    min-width: 0;
+    background: #f8eed8;
+  }
+
+  body:has([data-print-sheet]) .site-footer,
+  body:has([data-print-sheet]) .skip-link {
+    display: none;
+  }
+}
