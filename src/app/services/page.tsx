@@ -3,6 +3,7 @@ import styles from "@/components/editorial/editorial.module.css";
 import { Nav } from "@/components/nav";
 import { CalEmbed } from "@/components/booking/cal-embed";
 import { LOOM_URL, LoomVideo, toLoomEmbedUrl } from "@/components/booking/loom-video";
+import { ServiceVerticals } from "@/components/services/verticals";
 
 export const metadata: Metadata = {
   title: "Services · Sanganak",
@@ -85,10 +86,12 @@ export default function ServicesPage() {
         <>
           {booking}
           {offerings}
+          <ServiceVerticals />
         </>
       ) : (
         <>
           {offerings}
+          <ServiceVerticals />
           {booking}
         </>
       )}
